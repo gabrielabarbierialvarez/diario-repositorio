@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Aprendizado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <h1>Diário de Aprendizado</h1>
+      <h2>Entrar</h2>
+
+      <div class="form-field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+      </div>
+
+      <div class="form-field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" maxlength="4" required>
+      </div>
+
+      <p id="login-message" class="login-message" aria-live="polite"></p>
+
+      <button type="submit" class="primary-button login-button">Entrar</button>
+      <button id="show-register-button" type="button" class="link-button">Criar cadastro</button>
+    </form>
+  </section>
+
+  <section id="register-screen" class="login-screen" hidden>
+    <form id="cadastro-form" class="login-card">
+      <h1>Diário de Aprendizado</h1>
+      <h2>Criar cadastro</h2>
+
+      <div class="form-field">
+        <label for="cadastro-email">E-mail</label>
+        <input type="email" id="cadastro-email" name="email" placeholder="voce@email.com" required>
+      </div>
+
+      <div class="form-field">
+        <label for="cadastro-senha">Senha</label>
+        <input type="password" id="cadastro-senha" name="senha" maxlength="4" required>
+      </div>
+
+      <p id="cadastro-message" class="login-message" aria-live="polite"></p>
+
+      <button type="submit" class="primary-button login-button">Cadastrar</button>
+      <button id="show-login-button" type="button" class="link-button">Voltar para login</button>
+    </form>
+  </section>
+
+  <main id="app-page" class="page app-page" hidden>
+    <header class="page-header">
+      <h1>Diário de Aprendizado</h1>
+      <div class="header-actions">
+        <button id="account-button" type="button" class="secondary-button">Minha conta</button>
+        <button id="logout-button" type="button" class="secondary-button">Sair</button>
+      </div>
+    </header>
+
+    <section id="account-section" class="account-section" aria-labelledby="account-title" hidden>
+      <h2 id="account-title">Minha conta</h2>
+
+      <form id="account-form" class="account-form">
+        <div class="form-field">
+          <label for="account-email">E-mail</label>
+          <input type="email" id="account-email" name="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="account-senha">Nova senha</label>
+          <input type="password" id="account-senha" name="senha" maxlength="4" required>
+        </div>
+
+        <p id="account-message" class="account-message" aria-live="polite"></p>
+
+        <div class="account-actions">
+          <button type="submit" class="primary-button">Atualizar cadastro</button>
+          <button id="delete-account-button" type="button" class="delete-button">Excluir cadastro</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="entry-form-section" aria-labelledby="form-title">
+      <h2 id="form-title">Nova entrada</h2>
+
+      <form id="entrada-form" class="entry-form">
+        <div class="form-field">
+          <label for="data">Data</label>
+          <input type="date" id="data" name="data" required>
+        </div>
+
+        <div class="form-field">
+          <label for="tema">Tema</label>
+          <input type="text" id="tema" name="tema" placeholder="Ex.: FastAPI" required>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="resumo">Resumo</label>
+          <textarea id="resumo" name="resumo" rows="4" required></textarea>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="dificuldades">Dificuldades</label>
+          <textarea id="dificuldades" name="dificuldades" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="primary-button">Salvar entrada</button>
+      </form>
+    </section>
+
+    <section class="entries-section" aria-labelledby="entries-title">
+      <h2 id="entries-title">Entradas</h2>
+
+      <div id="entradas-lista" class="entries-list">
+        <!-- As entradas serao renderizadas aqui pelo app.js.
+        Estrutura esperada:
+        <article class="entry-card">
+          <div class="entry-content">
+            <time>2026-06-25</time>
+            <h3>FastAPI</h3>
+            <p>Resumo do aprendizado.</p>
+            <p>Dificuldades encontradas.</p>
+          </div>
+          <div class="entry-actions">
+            <button type="button">Editar</button>
+            <button type="button">Apagar</button>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

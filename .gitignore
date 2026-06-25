@@ -1,0 +1,12 @@
+.agents/
+.codex/
+
+__pycache__/
+*.py[cod]
+
+backend/entradas.json
+backend/usuarios.json
+
+.env
+.venv/
+venv/
